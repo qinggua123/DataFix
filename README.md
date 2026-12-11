@@ -2,7 +2,7 @@
 
 按 `DataFix_部署选型.html`（2026-12-11）落地的可执行部署：**一个静态前端底座 + 一个 Nginx 容器**，托管 MyData、anonymizer、SheetCompare 三个本地优先工具。无数据库、无后端 API、无生成式大模型、无第三方遥测。
 
-> 当前状态：GitHub Pages 公开演示 + 内网 Nginx 容器。公开地址 **https://qinggua123.github.io/DataFix/**；容器仍只绑定 `127.0.0.1:18474`，通过 SSH 隧道访问。2026-12-11 已完成 49 项静态验收、33 项 HTTP 验收、4 个页面的本机浏览器冒烟，并对 Pages 线上地址做了同样的浏览器回归（见 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)、`docs/evidence/`）。源码审查与残余风险见 [docs/AUDIT.md](docs/AUDIT.md)。
+> 当前状态：GitHub Pages 公开演示 + 内网 Nginx 容器。公开地址 **https://qinggua123.github.io/DataFix/**；容器仍只绑定 `127.0.0.1:18474`，通过 SSH 隧道访问。2026-12-11 已完成 50 项静态验收、33 项 HTTP 验收、4 个页面的本机浏览器冒烟，并对 Pages 线上地址做了同样的浏览器回归（见 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)、`docs/evidence/`）。源码审查与残余风险见 [docs/AUDIT.md](docs/AUDIT.md)。
 
 ## 1. 与选型文档的对应关系
 
