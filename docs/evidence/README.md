@@ -12,6 +12,8 @@
 
 ## GitHub Pages `https://qinggua123.github.io/DataFix/`
 
-- `pages-landing.png`、`pages-anonymizer.png`：上一次线上验收截图；每次发布后可重新生成。
+- `pages-landing.png`：线上中英对照门户。
+- `pages-guide.png`：线上使用指南。
+- `pages-anonymizer.png`：线上 anonymizer 完成一次真实脱敏。
 
 截图仅用于内部验收，不含真实客户数据。

@@ -5,7 +5,7 @@
 - 公开站点：**https://qinggua123.github.io/DataFix/**（GitHub Pages，HTTPS）
 - 内网站点：`127.0.0.1:18474`（仅回环；通过 SSH 隧道访问）
 - 仓库：https://github.com/qinggua123/DataFix
-- Pages 工作流运行：https://github.com/qinggua123/DataFix/actions/runs/48752635705（success，commit `123807f`）；最终复部署 run `48753219947`（success，commit `f2ce577`）
+- Pages 工作流运行：`48752635705`（`123807f`）、`48753219947`（`f2ce577`）与中英对照版 `48755552144`（`e1096fc`），均 **success**
 - 证据截图：`docs/evidence/`（本机与 Pages 线上截图）
 
 ## 1. 本机与容器
@@ -26,13 +26,13 @@
 | --- | --- |
 | 仓库与 Pages Source | `qinggua123/DataFix`；Pages `build_type=workflow`（API 已启用） |
 | 工作流 | `.github/workflows/pages.yml`：`fetch` → `build` → `verify` → 上传 `site/` → `deploy-pages` |
-| 运行结果 | 首次 run `48752635705`（commit `123807f`）、最终 run `48753219947`（commit `f2ce577`）均 **success** |
+| 运行结果 | run `48752635705`（`123807f`）、`48753219947`（`f2ce577`）、`48755552144`（`e1096fc`）均 **success** |
 | 首页 | `200 text/html`；GitHub 自动 HTTPS + HSTS（`max-age=31556952`） |
-| 工具入口 | `/DataFix/mydata/`、`/DataFix/anonymizer/`、`/DataFix/sheetcompare/`、`/DataFix/licenses/` 均 `200` |
+| 工具入口 | `/DataFix/`、`/DataFix/guide/`、`/DataFix/mydata/`、`/DataFix/anonymizer/`、`/DataFix/sheetcompare/`、`/DataFix/samples/`、`/DataFix/licenses/` 均 `200` |
 | 子路径资源 | 首页、SheetCompare、许可证页均使用相对路径；工作流额外检查无根绝对本地链接 |
 | MIME | `pyodide.mjs` → `text/javascript`；`pyodide.asm.wasm` → `application/wasm`；`worker.js` → `application/javascript` |
 | `.nojekyll` | 已包含在 Pages artifact 中 |
-| 链接巡检 | 从 6 个入口抓取 **120 个同源资源**（含 83 个依赖许可证文件、字体、Worker、WASM），**0 断链** |
+| 链接巡检 | 从 7 个入口（含指南与 deps 索引）抓取 **137 个同源资源**（含示例文件、截图、字体、Worker、WASM），**0 断链** |
 | meta CSP | MyData、SheetCompare、首页、anonymizer、许可证页与 deps 索引均存在 `http-equiv="Content-Security-Policy"` |
 
 ## 3. 浏览器冒烟
