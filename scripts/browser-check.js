@@ -9,10 +9,14 @@
  *
  * 运行（在 DataFix 目录）：
  *   NODE_PATH=/tmp/datafix-e2e/node_modules node scripts/browser-check.js
- *   可选：DATAFIX_URL=http://127.0.0.1:18474 SHOT_DIR=/tmp/datafix-shots
+ *   可选：DATAFIX_URL=https://qinggua123.github.io/DataFix SHOT_DIR=/tmp/datafix-shots
  *
- * 检查：四个页面无控制台错误/失败请求/外部请求/非 GET 请求；
- *       MyData 导入 CSV、SheetCompare 双文件差异、anonymizer Pyodide 就绪与 Service Worker。
+ * 检查：
+ *  - 中英对照切换与跨页记忆
+ *  - 指南页、示例下载、截图加载
+ *  - MyData 导入示例 XLSX
+ *  - SheetCompare 对比示例 A/B（新增/删除/修改）
+ *  - anonymizer 就绪、加载 employees.csv、勾选列并完成一次脱敏
  */
 const { chromium } = require("playwright");
 const fs = require("fs");
@@ -24,18 +28,11 @@ const SHOT_DIR = process.env.SHOT_DIR || path.join(os.tmpdir(), "datafix-shots")
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "datafix-e2e-"));
 fs.mkdirSync(SHOT_DIR, { recursive: true });
 
-const csvA = "id,name,amount\n1,Alice,100\n2,Bob,200\n";
-const csvB = "id,name,amount\n1,Alice,100\n2,Bobby,250\n3,Carol,300\n";
-const fileA = path.join(TMP, "a.csv");
-const fileB = path.join(TMP, "b.csv");
-fs.writeFileSync(fileA, csvA);
-fs.writeFileSync(fileB, csvB);
-
-async function open(browser, label) {
-  const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
-  const log = { label, consoleErrors: [], pageErrors: [], failed: [], external: [], nonGet: [] };
-  page.on("console", (m) => { if (m.type() === "error") log.consoleErrors.push(m.text()); });
-  page.on("pageerror", (e) => log.pageErrors.push(String(e)));
+async function open(context, label) {
+  const page = await context.newPage();
+  const log = { label, errors: [], failed: [], external: [], nonGet: [] };
+  page.on("console", (m) => { if (m.type() === "error") log.errors.push(m.text()); });
+  page.on("pageerror", (e) => log.errors.push(String(e)));
   page.on("requestfailed", (r) => log.failed.push(`${r.method()} ${r.url()} :: ${r.failure()?.errorText}`));
   page.on("request", (r) => {
     try {
@@ -46,56 +43,133 @@ async function open(browser, label) {
   return { page, log };
 }
 
+async function sample(page, name) {
+  const res = await page.request.get(`${BASE}/samples/${name}`);
+  if (!res.ok()) throw new Error(`sample ${name}: HTTP ${res.status()}`);
+  const file = path.join(TMP, name);
+  fs.writeFileSync(file, await res.body());
+  return file;
+}
+
+async function expectVisible(locator, label, log) {
+  if (!(await locator.isVisible())) log.errors.push(`${label} 应可见但不可见`);
+}
+
+async function expectHidden(locator, label, log) {
+  if (await locator.isVisible()) log.errors.push(`${label} 应隐藏但可见`);
+}
+
 (async () => {
   const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 1360, height: 900 } });
   const logs = [];
 
+  // 1) 首页：中英对照切换
   {
-    const { page, log } = await open(browser, "landing");
+    const { page, log } = await open(context, "landing");
     await page.goto(`${BASE}/`, { waitUntil: "load", timeout: 30000 });
-    await page.waitForSelector("text=DataFix", { timeout: 10000 });
-    if ((await page.locator("article.card").count()) !== 3) log.pageErrors.push("首页卡片数量不是 3");
+    await page.waitForSelector("h1", { timeout: 10000 });
+    if ((await page.locator("article.card").count()) !== 3) log.errors.push("首页卡片数量不是 3");
+
+    await page.waitForFunction(() => document.documentElement.dataset.lang === "both");
+    const zhLead = page.locator(".lead.lang-zh").first();
+    const enLead = page.locator(".lead.lang-en").first();
+    await expectVisible(zhLead, "默认中文段落", log);
+    await expectVisible(enLead, "默认英文段落", log);
+
+    await page.click('[data-set-lang="en"]');
+    await page.waitForFunction(() => document.documentElement.dataset.lang === "en");
+    await expectHidden(zhLead, "英文模式下的中文段落", log);
+    await expectVisible(enLead, "英文模式下的英文段落", log);
+
+    await page.click('[data-set-lang="zh"]');
+    await page.waitForFunction(() => document.documentElement.dataset.lang === "zh");
+    await expectVisible(zhLead, "中文模式下的中文段落", log);
+    await expectHidden(enLead, "中文模式下的英文段落", log);
+
+    await page.click('[data-set-lang="both"]');
+    await page.waitForFunction(() => document.documentElement.dataset.lang === "both");
+    await expectVisible(zhLead, "对照模式下的中文段落", log);
+    await expectVisible(enLead, "对照模式下的英文段落", log);
+
+    const guideHref = page.locator('a[href="guide/"]').first();
+    if ((await guideHref.count()) === 0) log.errors.push("首页缺少使用指南链接");
     await page.screenshot({ path: path.join(SHOT_DIR, "landing.png"), fullPage: true });
+    // 留下英文模式，验证下一页的 localStorage 记忆
+    await page.click('[data-set-lang="en"]');
+    await page.waitForFunction(() => document.documentElement.dataset.lang === "en");
     logs.push(log);
     await page.close();
   }
 
+  // 2) 指南：语言记忆、截图、示例下载
   {
-    const { page, log } = await open(browser, "mydata");
+    const { page, log } = await open(context, "guide");
+    await page.goto(`${BASE}/guide/`, { waitUntil: "load", timeout: 30000 });
+    await page.waitForSelector("h1", { timeout: 10000 });
+    await page.waitForFunction(() => document.documentElement.dataset.lang === "en");
+    const body = await page.evaluate(() => document.body.innerText);
+    for (const needle of ["WORKED EXAMPLES", "操作示例", "MyData", "Anonymizer", "SheetCompare"]) {
+      if (!body.includes(needle)) log.errors.push(`指南缺少内容：${needle}`);
+    }
+    await page.click('[data-set-lang="both"]');
+    await page.waitForFunction(() => document.documentElement.dataset.lang === "both");
+
+    const imgs = page.locator("figure.shot img");
+    const imgCount = await imgs.count();
+    if (imgCount < 3) log.errors.push(`指南截图数量异常：${imgCount}`);
+    for (let i = 0; i < imgCount; i++) {
+      const ok = await imgs.nth(i).evaluate((el) => el.complete && el.naturalWidth > 0);
+      if (!ok) log.errors.push(`指南截图未加载：${await imgs.nth(i).getAttribute("src")}`);
+    }
+    for (const name of ["sales.xlsx", "sales.csv", "employees.csv", "employees.xlsx", "orders-before.csv", "orders-after.csv"]) {
+      const res = await page.request.get(`${BASE}/samples/${name}`);
+      if (!res.ok()) log.errors.push(`示例下载失败 ${name}: HTTP ${res.status()}`);
+    }
+    await page.screenshot({ path: path.join(SHOT_DIR, "guide.png"), fullPage: true });
+    logs.push(log);
+    await page.close();
+  }
+
+  // 3) MyData：导入示例 XLSX
+  {
+    const { page, log } = await open(context, "mydata");
     await page.goto(`${BASE}/mydata/`, { waitUntil: "load", timeout: 60000 });
     await page.waitForFunction(() => document.body.innerText.includes("MyData"), null, { timeout: 30000 });
-    await page.locator('input[type="file"]').first().setInputFiles([fileA]);
-    await page.waitForFunction(() => document.body.innerText.includes("Alice"), null, { timeout: 30000 });
-    let body = await page.evaluate(() => document.body.innerText);
-    if (!body.includes("Bob")) log.pageErrors.push("MyData 未显示 Bob 行");
-    // 真实 XLSX 导入（xlsx 已在构建时覆盖为 0.20.3）
-    await page.locator('input[type="file"]').first().setInputFiles([path.join(__dirname, "fixtures", "sample.xlsx")]);
-    await page.waitForFunction(() => document.body.innerText.includes("赵六"), null, { timeout: 30000 });
-    body = await page.evaluate(() => document.body.innerText);
-    if (!body.includes("Sun Qi") || !body.includes("123.45")) log.pageErrors.push("MyData 未正确解析 XLSX");
+    const xlsx = await sample(page, "sales.xlsx");
+    await page.locator('input[type="file"]').first().setInputFiles([xlsx]);
+    await page.waitForFunction(() => document.body.innerText.includes("SO-1004"), null, { timeout: 30000 });
+    const body = await page.evaluate(() => document.body.innerText);
+    if (!body.includes("East")) log.errors.push("MyData 未显示 East 区域");
     await page.screenshot({ path: path.join(SHOT_DIR, "mydata.png"), fullPage: true });
     logs.push(log);
     await page.close();
   }
 
+  // 4) SheetCompare：示例两版差异
   {
-    const { page, log } = await open(browser, "sheetcompare");
+    const { page, log } = await open(context, "sheetcompare");
     await page.goto(`${BASE}/sheetcompare/`, { waitUntil: "load", timeout: 60000 });
     await page.waitForFunction(() => document.body.innerText.includes("SheetCompare"), null, { timeout: 30000 });
+    const before = await sample(page, "orders-before.csv");
+    const after = await sample(page, "orders-after.csv");
     const inputs = page.locator('input[type="file"]');
-    if ((await inputs.count()) < 2) log.pageErrors.push("SheetCompare 文件输入数量异常");
-    await inputs.nth(0).setInputFiles([fileA]);
-    await inputs.nth(1).setInputFiles([fileB]);
-    await page.waitForFunction(() => document.body.innerText.includes("Bobby"), null, { timeout: 30000 });
+    if ((await inputs.count()) < 2) log.errors.push("SheetCompare 文件输入数量异常");
+    await inputs.nth(0).setInputFiles([before]);
+    await inputs.nth(1).setInputFiles([after]);
+    await page.waitForFunction(() => document.body.innerText.includes("PO-1005"), null, { timeout: 30000 });
     const body = await page.evaluate(() => document.body.innerText);
-    if (!body.includes("Carol")) log.pageErrors.push("SheetCompare 未显示新增行 Carol");
+    for (const needle of ["PO-1004", "PO-1002", "Added", "Removed", "Changed"]) {
+      if (!body.includes(needle)) log.errors.push(`SheetCompare 结果缺少：${needle}`);
+    }
     await page.screenshot({ path: path.join(SHOT_DIR, "sheetcompare.png"), fullPage: true });
     logs.push(log);
     await page.close();
   }
 
+  // 5) anonymizer：就绪 + 对 employees.csv 完成一次脱敏
   {
-    const { page, log } = await open(browser, "anonymizer");
+    const { page, log } = await open(context, "anonymizer");
     await page.goto(`${BASE}/anonymizer/`, { waitUntil: "load", timeout: 60000 });
     await page.waitForFunction(
       () => document.querySelector("#status")?.textContent?.includes("Ready."),
@@ -105,21 +179,48 @@ async function open(browser, label) {
     const sw = await page.evaluate(async () =>
       "serviceWorker" in navigator ? (await navigator.serviceWorker.getRegistrations()).length : -1
     );
-    if (sw < 1) log.pageErrors.push("Service Worker 未注册");
-    console.log(`anonymizer: ${await page.locator("#status").innerText()}（SW: ${sw}）`);
+    if (sw < 1) log.errors.push("Service Worker 未注册");
+
+    const csv = await sample(page, "employees.csv");
+    await page.locator("#fileInput").setInputFiles([csv]);
+    await page.waitForSelector("#run:not([hidden])", { timeout: 60000 });
+    const boxes = page.locator('#preview input[type="checkbox"]');
+    const count = await boxes.count();
+    if (count < 1) log.errors.push("anonymizer 预览没有列复选框");
+    let ticked = 0;
+    for (let i = 0; i < count; i++) {
+      const box = boxes.nth(i);
+      const label = await box.evaluate((el) => (el.closest("li")?.innerText || "").trim());
+      const target = /^(name|email|department)\b/i.test(label);
+      if (target) {
+        await box.check();
+        ticked++;
+      } else if (await box.isChecked()) {
+        await box.uncheck();
+      }
+    }
+    if (ticked < 2) log.errors.push(`anonymizer 只勾选到 ${ticked} 个目标列`);
+
+    await page.click("#maskBtn");
+    await page.waitForSelector("#maskedZipDownload:not([hidden])", { timeout: 180000 });
+    const zipHref = await page.locator("#maskedZipDownload").getAttribute("href");
+    const keyVisible = await page.locator("#mappingDownload").isVisible();
+    if (!zipHref || !zipHref.startsWith("blob:")) log.errors.push("未生成 masked.zip 下载链接");
+    if (!keyVisible) log.errors.push("未生成映射密钥下载链接");
+    console.log(`anonymizer: Ready，SW=${sw}，已勾选 ${ticked} 列并生成 masked.zip`);
     await page.screenshot({ path: path.join(SHOT_DIR, "anonymizer.png"), fullPage: true });
     logs.push(log);
     await page.close();
   }
 
+  await context.close();
   await browser.close();
   fs.rmSync(TMP, { recursive: true, force: true });
 
   let failed = 0;
   for (const log of logs) {
     const issues = [];
-    if (log.consoleErrors.length) issues.push(`console: ${JSON.stringify(log.consoleErrors)}`);
-    if (log.pageErrors.length) issues.push(`page: ${JSON.stringify(log.pageErrors)}`);
+    if (log.errors.length) issues.push(`errors: ${JSON.stringify(log.errors)}`);
     if (log.failed.length) issues.push(`failed: ${JSON.stringify(log.failed)}`);
     if (log.external.length) issues.push(`external: ${JSON.stringify(log.external)}`);
     if (log.nonGet.length) issues.push(`non-GET: ${JSON.stringify(log.nonGet)}`);

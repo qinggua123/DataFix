@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="DataFix 使用指南：MyData、Anonymizer、SheetCompare 的操作示例、截图与界面中英对照。Bilingual guide with worked examples.">
+<title>使用指南 / Guide｜DataFix</title>
+<link rel="stylesheet" href="../assets/landing.css">
+<script defer src="../assets/lang.js"></script>
+</head>
+<body>
+<main class="wrap guide">
+  <p class="back"><a href="../">← 返回 DataFix / Back to DataFix</a></p>
+
+  <header class="guide-head">
+    <div>
+      <p class="eyebrow">WORKED EXAMPLES · 操作示例</p>
+      <h1>使用指南 / Guide</h1>
+    </div>
+    <nav class="lang-switch" aria-label="Language / 语言">
+      <button type="button" data-set-lang="zh">中文</button>
+      <button type="button" data-set-lang="en">English</button>
+      <button type="button" data-set-lang="both">中英对照</button>
+    </nav>
+  </header>
+
+  <div class="i18n">
+    <p class="lead lang-zh">下面的示例全部使用虚构数据。示例文件可以直接下载，导入后按步骤操作即可看到结果。</p>
+    <p class="lead lang-en">All examples use fictional data. Download the sample files, import them and follow the steps to see the result.</p>
+  </div>
+
+  <div class="callout">
+    <p class="lang-zh"><strong>文件不会上传。</strong>三个工具都在浏览器内处理文件；服务端只返回静态页面。可以打开浏览器开发者工具的 Network 面板自行验证：没有跨域请求，也没有文件上传。</p>
+    <p class="lang-en"><strong>Files are not uploaded.</strong> All three tools process files inside the browser; the server only returns static pages. Open the Network panel in your browser devtools to verify: no cross-origin requests and no file uploads.</p>
+  </div>
+
+  <nav class="toc" aria-label="目录 / Contents">
+    <h2>目录 / Contents</h2>
+    <ul>
+      <li><a href="#mydata">MyData：查看、筛选、导出 / View, filter, export</a></li>
+      <li><a href="#anonymizer">Anonymizer：本地假名化 / Local pseudonymization</a></li>
+      <li><a href="#sheetcompare">SheetCompare：两版差异 / Version diff</a></li>
+      <li><a href="#verify">如何判断可用 / How to verify</a></li>
+      <li><a href="#limits">已知限制 / Known limits</a></li>
+    </ul>
+  </nav>
+
+  <section id="mydata">
+    <h2>MyData：查看、筛选、导出 / View, filter, export</h2>
+    <div class="i18n">
+      <p class="lang-zh"><strong>用途：</strong>打开 Excel / CSV，快速检查数据、筛选行、按列排序、修改单元格，并导出为 CSV、XLSX 或 HTML。适合在发给同事或分析前做一次数据检查。</p>
+      <p class="lang-en"><strong>What it does:</strong> open Excel / CSV files, inspect data, filter rows, sort by column, edit cells and export to CSV, XLSX or HTML. Useful for a quick data check before sharing or analysis.</p>
+    </div>
+
+    <h3>示例数据 / Sample data</h3>
+    <p class="lang-zh">示例订单表有 8 行、4 个区域（East / West / North），包含 paid、pending、refunded 三种状态。</p>
+    <p class="lang-en">The sample order table has 8 rows and 3 regions (East / West / North), with paid, pending and refunded statuses.</p>
+    <div class="downloads">
+      <a class="file-link" href="../samples/sales.xlsx" download>sales.xlsx</a>
+      <a class="file-link" href="../samples/sales.csv" download>sales.csv</a>
+    </div>
+
+    <h3>操作步骤 / Steps</h3>
+    <ol class="steps lang-zh">
+      <li>打开 <a href="../mydata/">MyData</a>，点击左上角 <strong>Import files</strong>，选择 <strong>sales.xlsx</strong>。</li>
+      <li>在 <strong>Search every column…</strong> 输入 <strong>East</strong>，表格只保留 East 的两行。</li>
+      <li>清空搜索后点击 <strong>quantity</strong> 列头，按数量升序 / 降序排序；双击单元格可编辑。</li>
+      <li>点右上角 <strong>Export</strong>，选择 CSV、XLSX 或 HTML 下载当前视图。</li>
+    </ol>
+    <ol class="steps lang-en">
+      <li>Open <a href="../mydata/">MyData</a>, click <strong>Import files</strong> and choose <strong>sales.xlsx</strong>.</li>
+      <li>Type <strong>East</strong> into <strong>Search every column…</strong> to leave only the two East rows.</li>
+      <li>Clear the search, click the <strong>quantity</strong> header to sort ascending / descending; double-click a cell to edit.</li>
+      <li>Click <strong>Export</strong> (top right) and download the current view as CSV, XLSX or HTML.</li>
+    </ol>
+
+    <div class="callout">
+      <p class="lang-zh"><strong>预期结果：</strong>搜索 East 后显示 2 行（SO-1004、SO-1007）；导出的文件只包含当前筛选/排序后的视图。</p>
+      <p class="lang-en"><strong>Expected:</strong> searching for East leaves 2 rows (SO-1004, SO-1007); the exported file reflects the current filtered/sorted view.</p>
+    </div>
+
+    <figure class="shot">
+      <img src="../assets/shots/mydata.png" alt="MyData 导入示例 CSV 后的表格视图 / MyData after importing a sample CSV">
+      <figcaption>
+        <span class="lang-zh">导入 CSV 后的表格、搜索框、筛选与导出按钮。</span>
+        <span class="lang-en">Table, search box, filters and export controls after importing a CSV.</span>
+      </figcaption>
+    </figure>
+
+    <h3>界面中英对照 / UI glossary</h3>
+    <div class="glossary">
+      <table>
+        <thead><tr><th>English UI</th><th>中文说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>Import files</code></td><td>导入文件（支持 .xlsx / .xlsm / .xls / .csv，可多选）</td></tr>
+          <tr><td><code>Export</code></td><td>导出当前视图为 CSV / XLSX / HTML</td></tr>
+          <tr><td><code>Search every column…</code></td><td>在所有列中搜索</td></tr>
+          <tr><td><code>Filters</code> / <code>Columns</code></td><td>按列筛选 / 选择显示哪些列</td></tr>
+          <tr><td><code>Rows per page</code></td><td>每页显示行数</td></tr>
+          <tr><td><code>Add workbooks</code></td><td>继续添加工作簿</td></tr>
+          <tr><td><code>Clear all data</code></td><td>清除当前导入的所有数据（仅浏览器内）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="anonymizer">
+    <h2>Anonymizer：本地假名化 / Local pseudonymization</h2>
+    <div class="i18n">
+      <p class="lang-zh"><strong>用途：</strong>在把表格交给分析人员或 AI 之前，把姓名、邮箱、客户、部门等列替换成 <code>CUST-000007</code> 这类确定性令牌。同一个原始值在整份文件中得到同一个令牌，便于后续分析。</p>
+      <p class="lang-en"><strong>What it does:</strong> before handing a table to an analyst or an AI tool, replace names, emails, customers and departments with deterministic tokens such as <code>CUST-000007</code>. The same source value gets the same token throughout the file, so analysis still works.</p>
+    </div>
+
+    <div class="callout warn">
+      <p class="lang-zh"><strong>重要：</strong>这是假名化，不是匿名化。金额、日期、不同值的数量仍然保留，持有原始记录的人可能据此还原。输出会生成两个文件：<code>masked.zip</code> 可以外发；<code>mapping.KEEP-PRIVATE.secretmap</code> 是密钥，只能自己保留，绝不能和脱敏文件一起发送。</p>
+      <p class="lang-en"><strong>Important:</strong> this is pseudonymization, not anonymization. Amounts, dates and cardinality remain; someone with the source records may be able to re-identify them. The run produces two files: <code>masked.zip</code> may be shared; <code>mapping.KEEP-PRIVATE.secretmap</code> is the key — keep it private and never send it with the masked file.</p>
+    </div>
+
+    <h3>示例数据 / Sample data</h3>
+    <p class="lang-zh">示例员工表包含姓名、邮箱、部门、地点、薪资等字段；建议勾选 <strong>name</strong>、<strong>email</strong>、<strong>department</strong>。</p>
+    <p class="lang-en">The sample employee table contains name, email, department, location and salary; tick <strong>name</strong>, <strong>email</strong> and <strong>department</strong>.</p>
+    <div class="downloads">
+      <a class="file-link" href="../samples/employees.csv" download>employees.csv</a>
+      <a class="file-link" href="../samples/employees.xlsx" download>employees.xlsx</a>
+    </div>
+
+    <h3>操作步骤 / Steps</h3>
+    <ol class="steps lang-zh">
+      <li>打开 <a href="../anonymizer/">Anonymizer</a>，等待状态从 <strong>Loading…</strong> 变成 <strong>Ready</strong>（首次加载 Pyodide 约 14 MB，可离线重跑）。</li>
+      <li>点击 <strong>Choose File</strong> 选择 <strong>employees.csv</strong>。</li>
+      <li>预览区会显示列名和猜测的敏感列；确认勾选 <strong>name</strong>、<strong>email</strong>、<strong>department</strong>。</li>
+      <li>预览会自动猜测并勾选敏感列（示例中可能包括 employee_id、location），<strong>请按需取消</strong>，只保留真正需要隐藏的列。</li>
+      <li>点 <strong>Mask the file</strong>，等待完成，分别下载 <strong>masked.zip</strong> 与密钥 <strong>secretmap</strong>。</li>
+      <li>只把 <strong>masked.zip</strong> 发给分析人员；密钥离线保存。</li>
+    </ol>
+    <ol class="steps lang-en">
+      <li>Open <a href="../anonymizer/">Anonymizer</a> and wait for the status to change from <strong>Loading…</strong> to <strong>Ready</strong> (the first load fetches ~14 MB of Pyodide; later runs can work offline).</li>
+      <li>Click <strong>Choose File</strong> and choose <strong>employees.csv</strong>.</li>
+      <li>The preview lists columns and guessed sensitive fields; make sure <strong>name</strong>, <strong>email</strong> and <strong>department</strong> are ticked.</li>
+      <li>The preview guesses and pre-ticks sensitive columns (in this sample possibly employee_id and location); <strong>untick anything you do not need to hide</strong>.</li>
+      <li>Press <strong>Mask the file</strong>, then download <strong>masked.zip</strong> and the <strong>secretmap</strong> key separately.</li>
+      <li>Send only <strong>masked.zip</strong> to the analyst; store the key offline.</li>
+    </ol>
+
+    <div class="callout">
+      <p class="lang-zh"><strong>预期结果：</strong>姓名、邮箱、部门变成类似 <code>NAME-000001</code>、<code>EMAIL-000002</code> 的令牌；金额与日期保持不变；没有密钥无法还原。</p>
+      <p class="lang-en"><strong>Expected:</strong> names, emails and departments become tokens such as <code>NAME-000001</code> and <code>EMAIL-000002</code>; amounts and dates stay unchanged; without the key the values cannot be restored.</p>
+    </div>
+
+    <figure class="shot">
+      <img src="../assets/shots/anonymizer.png" alt="Anonymizer 引擎就绪与本地日志 / Anonymizer with the engine ready">
+      <figcaption>
+        <span class="lang-zh">引擎就绪后，日志会显示 Pyodide、openpyxl 与离线缓存校验信息。</span>
+        <span class="lang-en">Once ready, the log shows Pyodide, openpyxl and offline-cache verification.</span>
+      </figcaption>
+    </figure>
+
+    <h3>界面中英对照 / UI glossary</h3>
+    <div class="glossary">
+      <table>
+        <thead><tr><th>English UI</th><th>中文说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>Choose File</code></td><td>选择文件（.xlsx / .csv / .tsv）</td></tr>
+          <tr><td><code>Loading…</code> / <code>Ready</code></td><td>引擎加载中 / 已就绪，可以断网处理</td></tr>
+          <tr><td><code>Tick the columns to hide</code></td><td>勾选需要隐藏（替换为令牌）的列</td></tr>
+          <tr><td><code>Mask the file</code></td><td>执行脱敏</td></tr>
+          <tr><td><code>Download masked.zip — send this one</code></td><td>下载可外发的脱敏文件</td></tr>
+          <tr><td><code>Download the key — keep this one</code></td><td>下载映射密钥（仅自己保留）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sheetcompare">
+    <h2>SheetCompare：两版差异 / Version diff</h2>
+    <div class="i18n">
+      <p class="lang-zh"><strong>用途：</strong>对比同一张表的两个版本：哪些行新增、删除、哪些单元格被修改。适合对账、价格表变更、交付数量核对等场景。当前只支持 CSV / TSV 与单主键。</p>
+      <p class="lang-en"><strong>What it does:</strong> compare two versions of the same table to see added rows, removed rows and changed cells. Useful for reconciliation, price-list changes and delivered-quantity checks. CSV / TSV and a single primary key only.</p>
+    </div>
+
+    <h3>示例数据 / Sample data</h3>
+    <p class="lang-zh">两版采购订单只有 4 行，方便人工核对：PO-1002 修改、PO-1004 删除、PO-1005 新增，PO-1001 与 PO-1003 未变。</p>
+    <p class="lang-en">The two purchase-order files have only 4 rows each: PO-1002 changed, PO-1004 removed, PO-1005 added, PO-1001 and PO-1003 unchanged.</p>
+    <div class="downloads">
+      <a class="file-link" href="../samples/orders-before.csv" download>orders-before.csv</a>
+      <a class="file-link" href="../samples/orders-after.csv" download>orders-after.csv</a>
+    </div>
+
+    <h3>操作步骤 / Steps</h3>
+    <ol class="steps lang-zh">
+      <li>打开 <a href="../sheetcompare/">SheetCompare</a>。</li>
+      <li>把 <strong>orders-before.csv</strong> 放入 <strong>FILE A (BEFORE)</strong>，<strong>orders-after.csv</strong> 放入 <strong>FILE B (AFTER)</strong>。</li>
+      <li>在 <strong>Select Primary Key Column</strong> 选择 <strong>order_id</strong>，点 <strong>Compare</strong>。</li>
+      <li>查看 <strong>Added / Removed / Changed / Unchanged</strong> 标签；Changed 行会显示旧值 → 新值。</li>
+      <li>点 <strong>Markdown</strong> 或 <strong>CSV</strong> 导出差异报告。</li>
+    </ol>
+    <ol class="steps lang-en">
+      <li>Open <a href="../sheetcompare/">SheetCompare</a>.</li>
+      <li>Put <strong>orders-before.csv</strong> into <strong>FILE A (BEFORE)</strong> and <strong>orders-after.csv</strong> into <strong>FILE B (AFTER)</strong>.</li>
+      <li>Choose <strong>order_id</strong> under <strong>Select Primary Key Column</strong> and press <strong>Compare</strong>.</li>
+      <li>Inspect the <strong>Added / Removed / Changed / Unchanged</strong> tabs; changed rows show old → new values.</li>
+      <li>Export the report with <strong>Markdown</strong> or <strong>CSV</strong>.</li>
+    </ol>
+
+    <div class="callout">
+      <p class="lang-zh"><strong>预期结果：</strong>Added 1（PO-1005）、Removed 1（PO-1004）、Changed 1（PO-1002：quantity 5→6、received_qty 3→6、status partial→closed）、Unchanged 2。</p>
+      <p class="lang-en"><strong>Expected:</strong> Added 1 (PO-1005), Removed 1 (PO-1004), Changed 1 (PO-1002: quantity 5→6, received_qty 3→6, status partial→closed), Unchanged 2.</p>
+    </div>
+
+    <figure class="shot">
+      <img src="../assets/shots/sheetcompare.png" alt="SheetCompare 对比示例采购订单 / SheetCompare diffing the sample orders">
+      <figcaption>
+        <span class="lang-zh">两个文件、主键 order_id、差异统计与单元格级对比。</span>
+        <span class="lang-en">Two files, order_id as the key, diff counters and cell-level comparison.</span>
+      </figcaption>
+    </figure>
+
+    <h3>界面中英对照 / UI glossary</h3>
+    <div class="glossary">
+      <table>
+        <thead><tr><th>English UI</th><th>中文说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>FILE A (BEFORE)</code> / <code>FILE B (AFTER)</code></td><td>旧版本 / 新版本文件</td></tr>
+          <tr><td><code>Select Primary Key Column</code></td><td>选择用于匹配行的主键列（如 order_id）</td></tr>
+          <tr><td><code>Compare</code></td><td>开始比较</td></tr>
+          <tr><td><code>Added</code> / <code>Removed</code></td><td>新增行 / 删除行</td></tr>
+          <tr><td><code>Changed</code> / <code>Unchanged</code></td><td>有修改的行 / 未变化的行</td></tr>
+          <tr><td><code>Hide unchanged cols</code></td><td>隐藏未变化的列</td></tr>
+          <tr><td><code>Markdown</code> / <code>CSV</code></td><td>导出为 Markdown 表格 / CSV 报告</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="verify">
+    <h2>如何判断可用 / How to verify</h2>
+    <ul class="lang-zh">
+      <li>打开开发者工具 → Network，导入文件后刷新列表：看不到文件上传请求，也没有跨域请求。</li>
+      <li>Anonymizer 状态显示 <strong>Ready</strong> 后再断网，仍能完成一次脱敏，说明运行时已缓存到本地。</li>
+      <li>SheetCompare 的示例应得到 1 新增、1 删除、1 修改、2 未变；结果与上文预期一致。</li>
+      <li>MyData 导出的文件应与当前筛选/排序后的视图一致。</li>
+      <li>许可证与构建信息：<a href="../licenses/">Licenses</a>、<a href="../BUILD-INFO.txt">BUILD-INFO.txt</a>。</li>
+    </ul>
+    <ul class="lang-en">
+      <li>Open devtools → Network and import a file: there is no upload request and no cross-origin request.</li>
+      <li>After Anonymizer shows <strong>Ready</strong>, disconnect the network and run a masking job; it still works because the runtime is cached locally.</li>
+      <li>The SheetCompare samples should produce 1 added, 1 removed, 1 changed and 2 unchanged rows, matching the expectation above.</li>
+      <li>MyData's exported file should match the current filtered/sorted view.</li>
+      <li>Licenses and build details: <a href="../licenses/">Licenses</a>, <a href="../BUILD-INFO.txt">BUILD-INFO.txt</a>.</li>
+    </ul>
+  </section>
+
+  <section id="limits">
+    <h2>已知限制 / Known limits</h2>
+    <ul class="lang-zh">
+      <li>Anonymizer 的界面目前是英文；本页提供了常用按钮对照。它是假名化工具，不是匿名化工具。</li>
+      <li>SheetCompare 只支持 CSV / TSV 和单主键，不支持 XLSX、组合键、分批收货或金额精度规则。</li>
+      <li>MyData 的 XLSX 导出、公式、隐藏工作表、宏与异常文件尚未做完整回归。</li>
+      <li>本项目是公开演示 / POC，不提供 SLA；请勿用真实敏感数据测试。</li>
+    </ul>
+    <ul class="lang-en">
+      <li>Anonymizer's interface is currently English; this page translates the common controls. It is a pseudonymization tool, not an anonymization tool.</li>
+      <li>SheetCompare supports CSV / TSV and a single primary key only; no XLSX, composite keys, split receipts or money-precision rules.</li>
+      <li>MyData's XLSX export, formulas, hidden sheets, macros and malformed files have not been fully regression-tested.</li>
+      <li>This is a public demo / POC with no SLA. Do not test with real sensitive data.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>
+      <a href="../">← DataFix</a>
+      <span class="sep">·</span>
+      <a href="../licenses/">第三方许可证 / Licenses</a>
+      <span class="sep">·</span>
+      <a href="../BUILD-INFO.txt">构建信息 / Build info</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/qinggua123/DataFix">GitHub</a>
+    </p>
+  </footer>
+</main>
+</body>
+</html>

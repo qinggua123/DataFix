@@ -72,6 +72,11 @@ expect_status "/sheetcompare/" 200 "SheetCompare"
 expect_body   "/sheetcompare/" "SheetCompare" "SheetCompare"
 expect_status "/licenses/" 200 "许可证索引"
 expect_body   "/robots.txt" "Allow" "robots.txt"
+expect_status "/guide/" 200 "使用指南 / Guide"
+expect_body   "/guide/" "WORKED EXAMPLES" "使用指南 / Guide"
+expect_body   "/guide/" "操作示例" "使用指南 / Guide"
+expect_status "/samples/sales.xlsx" 200 "示例 sales.xlsx"
+expect_status "/samples/orders-before.csv" 200 "示例 orders-before.csv"
 expect_body   "/BUILD-INFO.txt" "mydata=" "构建信息"
 
 # 安全响应头（以 MyData 为例）
@@ -84,7 +89,7 @@ expect_header "/mydata/" "X-Robots-Tag" "noindex" "MyData"
 expect_no_header "/mydata/" "Server" "nginx/[0-9]" "版本隐藏"
 expect_no_header "/mydata/" "Set-Cookie" "." "无 Cookie"
 expect_header "/sheetcompare/" "Content-Security-Policy" "worker-src 'self'" "SheetCompare CSP"
-expect_header "/" "Content-Security-Policy" "script-src 'none'" "首页 CSP"
+expect_header "/" "Content-Security-Policy" "script-src 'self'" "首页 CSP"
 
 # Worker / Service Worker 的独立 CSP
 expect_header "/anonymizer/js/worker.js" "Content-Security-Policy" "wasm-unsafe-eval" "Worker CSP"

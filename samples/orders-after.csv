@@ -1,0 +1,5 @@
+order_id,customer,sku,quantity,unit_price,received_qty,status
+PO-1001,Acme Retail,SKU-A,10,12.50,10,closed
+PO-1002,Beta Supply,SKU-B,6,99.00,6,closed
+PO-1003,Gamma Works,SKU-C,2,45.75,0,open
+PO-1005,Epsilon Co,SKU-E,4,22.00,4,closed

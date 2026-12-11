@@ -4,15 +4,14 @@
 
 ## 本机容器 `http://127.0.0.1:18474`
 
-- `landing.png`：工具索引页。
-- `mydata.png`：MyData 导入 CSV（Alice / Bob）。
-- `mydata-xlsx.png`：MyData 导入真实 XLSX（赵六 / Sun Qi，xlsx 覆盖为 0.20.3）。
-- `sheetcompare.png`：SheetCompare 双文件差异（新增 Carol、修改 Bob→Bobby）。
-- `anonymizer.png`：anonymizer Pyodide 就绪、Service Worker 注册、离线缓存校验。
+- `landing.png`：中英对照门户（默认“对照”模式）与三步操作示例。
+- `guide.png`：使用指南（步骤、预期结果、截图、界面中英对照；整页较长）。
+- `mydata.png`：MyData 导入示例 `sales.xlsx` 后的表格视图。
+- `sheetcompare.png`：SheetCompare 对比示例采购订单（新增 / 删除 / 修改 / 未变）。
+- `anonymizer.png`：anonymizer 对 `employees.csv` 完成脱敏，勾选 name / email / department，生成 `masked.zip` 与密钥。
 
 ## GitHub Pages `https://qinggua123.github.io/DataFix/`
 
-- `pages-landing.png`：线上首页（相对链接与子路径）。
-- `pages-anonymizer.png`：线上 anonymizer Pyodide 就绪。
+- `pages-landing.png`、`pages-anonymizer.png`：上一次线上验收截图；每次发布后可重新生成。
 
 截图仅用于内部验收，不含真实客户数据。

@@ -2,7 +2,7 @@
 
 按 `DataFix_部署选型.html`（2026-12-11）落地的可执行部署：**一个静态前端底座 + 一个 Nginx 容器**，托管 MyData、anonymizer、SheetCompare 三个本地优先工具。无数据库、无后端 API、无生成式大模型、无第三方遥测。
 
-> 当前状态：GitHub Pages 公开演示 + 内网 Nginx 容器。公开地址 **https://qinggua123.github.io/DataFix/**；容器仍只绑定 `127.0.0.1:18474`，通过 SSH 隧道访问。2026-12-11 已完成 50 项静态验收、33 项 HTTP 验收、4 个页面的本机浏览器冒烟，并对 Pages 线上地址做了同样的浏览器回归（见 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)、`docs/evidence/`）。源码审查与残余风险见 [docs/AUDIT.md](docs/AUDIT.md)。
+> 当前状态：GitHub Pages 公开演示 + 内网 Nginx 容器。公开地址 **https://qinggua123.github.io/DataFix/**；容器仍只绑定 `127.0.0.1:18474`，通过 SSH 隧道访问。门户与使用指南支持**中文 / English / 中英对照**三种阅读模式，并提供可下载的示例数据与逐步操作示例。2026-12-11 已完成 65 项静态验收、38 项 HTTP 验收，以及首页、指南与三个工具的浏览器回归（含一次真实脱敏）。详见 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)、`docs/evidence/`；源码审查与残余风险见 [docs/AUDIT.md](docs/AUDIT.md)。
 
 ## 1. 与选型文档的对应关系
 
@@ -51,7 +51,12 @@ DataFix/
 │   ├── conf.d/default.conf       # 路由、CSP、缓存、Worker CSP
 │   └── snippets/security-headers.conf
 ├── .github/workflows/pages.yml   # GitHub Pages 构建与发布
-├── landing/                      # 工具索引页（无脚本，相对链接）
+├── landing/
+│   ├── index.html                # 中英对照门户（默认“对照”模式）
+│   ├── guide/index.html          # 操作示例、截图与界面中英对照
+│   ├── lang.js                   # 语言切换（zh / en / both，localStorage 记忆）
+│   └── style.css
+├── samples/                      # 示例 CSV（构建时生成 XLSX）
 ├── licenses/                      # 上游与基础组件许可证全文
 ├── scripts/
 │   ├── fetch-sources.sh          # 按提交号拉取、校验、去 .git
@@ -60,7 +65,7 @@ DataFix/
 │   ├── verify.sh                 # 静态验收
 │   ├── smoke.sh                  # HTTP 验收
 │   ├── browser-check.js          # 可选 Playwright 浏览器冒烟
-│   └── fixtures/sample.xlsx      # 浏览器冒烟用 XLSX 样本
+│   └── build-samples.js          # 示例 CSV -> XLSX
 ├── docs/
 │   ├── AUDIT.md                  # 源码/依赖/许可证审查与残余风险
 │   └── ACCEPTANCE.md             # 对照选型文档的验收清单
@@ -117,11 +122,13 @@ cp .env.example .env
 | `/mydata/` | MyData：Excel/CSV 浏览、筛选、编辑、导出 |
 | `/anonymizer/` | anonymizer：按列假名化，生成脱敏文件与本地映射密钥 |
 | `/sheetcompare/` | SheetCompare：CSV/TSV 单主键差异比较（原型） |
+| `/guide/` | 使用指南：三个工具的操作步骤、预期结果、截图、界面中英对照 |
+| `/samples/` | 示例数据：sales / employees / orders-before / orders-after（CSV + XLSX） |
 | `/licenses/` | 许可证与第三方声明 |
-
-GitHub Pages 地址为 `https://qinggua123.github.io/DataFix/`，各入口为 `/DataFix/mydata/`、`/DataFix/anonymizer/`、`/DataFix/sheetcompare/`、`/DataFix/licenses/`。站点内的工具链接全部使用相对路径，因此容器根路径与 Pages 子路径共用同一份构建产物。
 | `/BUILD-INFO.txt` | 构建时间、提交号、xlsx 覆盖摘要、文件数/体积 |
 | `/healthz` | 容器健康检查（`ok`） |
+
+GitHub Pages 地址为 `https://qinggua123.github.io/DataFix/`，各入口为 `/DataFix/mydata/`、`/DataFix/anonymizer/`、`/DataFix/sheetcompare/`、`/DataFix/guide/`、`/DataFix/samples/`、`/DataFix/licenses/`。站点内的链接全部使用相对路径，因此容器根路径与 Pages 子路径共用同一份构建产物。
 
 ## 7. 构建与安全细节
 
@@ -139,7 +146,8 @@ GitHub Pages 地址为 `https://qinggua123.github.io/DataFix/`，各入口为 `/
 8. **缓存**：HTML 一律 `no-cache`；MyData/anonymizer 应用代码跟随 Service Worker 网络优先；仅 `anonymizer/vendor/` 与 `sheetcompare/assets/` 使用一年 `immutable`（文件带版本/哈希）。
 9. **运行时加固**：非 root（uid 101）、只读根文件系统、`cap_drop: ALL`、`no-new-privileges`、tmpfs `/tmp`、`pids_limit: 64`、日志轮转、健康检查。
 10. **无遥测**：静态验收会扫描遥测关键字与外部子资源；运行请求只有同源静态文件。
-11. **Pages 适配**：构建产物带 `.nojekyll`（避免 Jekyll 处理）；由于 Pages 不支持自定义响应头，MyData、SheetCompare、落地页与许可证页额外注入等价的 `<meta http-equiv="Content-Security-Policy">`；`robots.txt` 允许索引。容器仍以 Nginx 响应头为准。
+11. **Pages 适配**：构建产物带 `.nojekyll`（避免 Jekyll 处理）；由于 Pages 不支持自定义响应头，MyData、SheetCompare、门户、指南与许可证页额外注入等价的 `<meta http-equiv="Content-Security-Policy">`；`robots.txt` 允许索引。容器仍以 Nginx 响应头为准。
+12. **中英对照与示例**：门户和指南复用 `landing/lang.js`，默认“中英对照”，可切换中文或英文并在页面间记住选择；门户提供三步示例与示例文件下载，指南给出完整步骤、预期结果、截图和按钮中英对照。示例数据全部为虚构数据，由 `scripts/build-samples.js` 在构建时生成 XLSX。
 
 ## 8. 验收与运维
 
@@ -163,7 +171,7 @@ cd /root/zhou_sp/fuwei_sp1/DataFix
 NODE_PATH=/tmp/datafix-e2e/node_modules node scripts/browser-check.js
 ```
 
-检查项：四个页面无控制台错误/外部请求/非 GET 请求；MyData 导入 CSV 与 XLSX；SheetCompare 双文件差异；anonymizer Pyodide 就绪与 Service Worker。截图默认写入 `/tmp/datafix-shots`。
+检查项：五个页面（首页、指南、三个工具）无控制台错误/外部请求/非 GET 请求；中/英/对照切换与跨页记忆；指南截图与示例下载；MyData 导入示例 XLSX；SheetCompare 对比示例 A/B（新增/删除/修改）；anonymizer Pyodide 就绪、Service Worker，以及对 `employees.csv` 完成一次真实脱敏并生成 `masked.zip` 与密钥。截图默认写入 `/tmp/datafix-shots`。
 
 ### GitHub Pages（公开演示）
 
@@ -197,7 +205,8 @@ NODE_PATH=/tmp/datafix-e2e/node_modules node scripts/browser-check.js
 - **构建期依赖公告**：Vite / launch-editor / source-map-js 的高危公告只影响构建机与开发服务器，不随 `site/` 分发；禁止在公网运行 `npm run dev`。
 - **SheetCompare 仅为原型**：只支持 CSV/TSV 与单主键，不支持 XLSX、组合键、分批收货汇总、单位/金额精度规则；采购对账业务规则尚未实现。
 - **anonymizer 的规则移植未开始**：本部署只做独立试运行，未与 MyData 合并为统一引擎。
-- **浏览器 E2E 范围有限**：已完成 4 个页面的基础冒烟（加载、CSV 导入、差异、Pyodide 就绪），但未覆盖恶意文件、公式注入、隐藏工作表、元数据残留、Safari/Firefox 兼容性与真实 XLSX 回归。
+- **浏览器 E2E 范围有限**：已完成 5 个页面的基础冒烟（中英切换、指南、示例下载、示例 XLSX、示例差异、一次真实脱敏），但未覆盖恶意文件、公式注入、隐藏工作表、元数据残留、Safari/Firefox 兼容性与复杂 XLSX 回归。
+- **第三方工具界面为英文**：MyData、anonymizer、SheetCompare 的原生界面保持英文；门户与指南提供界面按钮的中文说明，不修改上游 UI。
 - **未做压测/监控**：`docs/AUDIT.md` 中的资源数字是预算值；未部署可选监控。
 - **Cloudflare Pages 未配置**：GitHub Actions + GitHub Pages 已配置；Cloudflare 仅作为文档中的备选。
 

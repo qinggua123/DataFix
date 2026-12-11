@@ -1,0 +1,9 @@
+employee_id,name,email,department,location,salary,hire_date
+EMP-001,Alice Chen,alice.chen@example.com,Sales,Shanghai,18500,2021-03-15
+EMP-002,张伟,zhang.wei@example.com,Engineering,Beijing,26000,2019-07-01
+EMP-003,Bob Smith,bob.smith@example.com,Finance,Singapore,21000,2020-01-20
+EMP-004,李娜,li.na@example.com,Sales,Shanghai,17200,2022-06-11
+EMP-005,Carlos Ruiz,carlos.ruiz@example.com,Engineering,Madrid,24500,2018-11-05
+EMP-006,Aiko Tanaka,aiko.tanaka@example.com,Marketing,Tokyo,19800,2021-09-01
+EMP-007,David Okafor,david.okafor@example.com,Support,Lagos,15600,2023-02-13
+EMP-008,Sara Müller,sara.mueller@example.com,Finance,Berlin,22800,2019-12-02

@@ -32,7 +32,18 @@ fi
 # 2. 构建产物
 required=(
   "site/index.html"
+  "site/guide/index.html"
   "site/assets/landing.css"
+  "site/assets/lang.js"
+  "site/assets/shots/mydata.png"
+  "site/assets/shots/sheetcompare.png"
+  "site/assets/shots/anonymizer.png"
+  "site/samples/sales.xlsx"
+  "site/samples/sales.csv"
+  "site/samples/employees.csv"
+  "site/samples/employees.xlsx"
+  "site/samples/orders-before.csv"
+  "site/samples/orders-after.csv"
   "site/robots.txt"
   "site/.nojekyll"
   "site/BUILD-INFO.txt"
@@ -86,7 +97,7 @@ if grep -rEn '(src|href)="/(assets|mydata|anonymizer|sheetcompare|licenses|BUILD
 else
   ok "本地资源均为相对路径（兼容 Pages 子路径）"
 fi
-for f in site/index.html site/mydata/index.html site/sheetcompare/index.html site/anonymizer/index.html site/licenses/index.html; do
+for f in site/index.html site/guide/index.html site/mydata/index.html site/sheetcompare/index.html site/anonymizer/index.html site/licenses/index.html site/licenses/deps/index.html; do
   if grep -qi 'http-equiv="Content-Security-Policy"' "$f"; then ok "meta CSP：$f"; else bad "缺少 meta CSP：$f"; fi
 done
 
@@ -162,7 +173,9 @@ for s in deploy.sh scripts/fetch-sources.sh scripts/build-site.sh scripts/collec
   if bash -n "$s"; then ok "语法通过 $s"; else bad "语法错误 $s"; fi
 done
 if command -v node >/dev/null 2>&1; then
-  if node --check scripts/browser-check.js >/dev/null 2>&1; then ok "语法通过 scripts/browser-check.js"; else bad "语法错误 scripts/browser-check.js"; fi
+  for js in scripts/browser-check.js scripts/build-samples.js landing/lang.js; do
+    if node --check "$js" >/dev/null 2>&1; then ok "语法通过 $js"; else bad "语法错误 $js"; fi
+  done
 fi
 
 echo

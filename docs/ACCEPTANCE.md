@@ -13,10 +13,10 @@
 | 步骤 | 命令 | 结果 |
 | --- | --- | --- |
 | 源码固定 | `bash deploy.sh fetch` | 3 个仓库检出到 `SOURCES.lock` 指定提交；`HEAD` 校验通过后去 `.git` |
-| 构建 | `bash deploy.sh build` | `site/` 16 MiB、133 个文件；MyData 单文件 786,674 字节；许可证文件 83 个 |
-| 静态验收 | `bash deploy.sh verify` | **50/50 通过**（提交摘要、产物、相对路径、meta CSP、外链、遥测、许可证、deps 索引、compose/脚本语法） |
+| 构建 | `bash deploy.sh build` | `site/` 17 MiB、146 个文件；MyData 单文件 786,674 字节；依赖许可证文件 84 个；生成 7 个示例文件 |
+| 静态验收 | `bash deploy.sh verify` | **65/65 通过**（提交摘要、产物、相对路径、meta CSP、外链、遥测、许可证、deps 索引、示例、指南、脚本语法） |
 | 启动 | `bash deploy.sh up` | 镜像构建成功；容器 `healthy` |
-| HTTP 验收 | `bash deploy.sh smoke` | **33/33 通过**（入口、CSP、Worker/SW CSP、缓存、MIME、gzip、POST 405、版本隐藏、无 Cookie） |
+| HTTP 验收 | `bash deploy.sh smoke` | **38/38 通过**（入口、指南、示例下载、CSP、Worker/SW CSP、缓存、MIME、gzip、POST 405、版本隐藏、无 Cookie） |
 | 资源占用 | `docker stats --no-stream` | 空闲约 **3.5 MiB / 256 MiB**，3 个进程 |
 | 容器加固 | `docker inspect` | `User=101`、`ReadonlyRootfs=true`、`CapDrop=ALL`、`NanoCpus=0.5`、`PidsLimit=64` |
 
@@ -41,15 +41,16 @@
 
 | 目标 | 结果 |
 | --- | --- |
-| `http://127.0.0.1:18474` | **4/4 页面通过** |
-| `https://qinggua123.github.io/DataFix` | **4/4 页面通过** |
+| `http://127.0.0.1:18474` | **5/5 页面通过** |
+| `https://qinggua123.github.io/DataFix` | **5/5 页面通过** |
 
 覆盖内容：
 
-- 首页：3 个工具卡片正常渲染。
-- MyData：导入 CSV 后正确显示 `Alice` / `Bob`；导入真实 `.xlsx` 后正确显示 `赵六` / `Sun Qi`、`123.45`。
-- SheetCompare：上传 A/B 两版 CSV，自动识别主键 `id`，显示 1 新增（Carol）、1 修改（Bob → Bobby / 200 → 250）。
-- anonymizer：Pyodide 初始化成功（`Ready. You can disconnect from the internet.`），Service Worker 注册 1 个，openpyxl 与离线缓存校验通过。
+- 首页：3 个工具卡片正常渲染；中文 / English / 中英对照三种模式切换正确，选择可跨页保留。
+- 指南：三个工具的步骤、截图、界面中英对照与 6 个示例文件下载均正常。
+- MyData：导入示例 `sales.xlsx` 后显示 `SO-1004`、`East` 等示例数据。
+- SheetCompare：上传示例 `orders-before.csv` / `orders-after.csv`，主键 `order_id`，显示 1 新增（PO-1005）、1 删除（PO-1004）、1 修改（PO-1002：quantity 5→6、received_qty 3→6、status partial→closed）、2 未变。
+- anonymizer：Pyodide 初始化成功（`Ready. You can disconnect from the internet.`），Service Worker 注册 1 个；导入 `employees.csv`，勾选 name / email / department 后完成一次真实脱敏，生成 `masked.zip` 与映射密钥下载链接。
 - 两个目标全过程均无控制台错误、无失败请求、无跨源请求、无非 GET 请求、无 CSP 报错。
 
 ## 4. 对照选型文档的发布门槛
@@ -78,6 +79,8 @@
 | 20 | 许可合规（MIT/Apache/NOTICE/MPL） | ✅ 完成 | 上游 LICENSE 全文、Pyodide MPL-2.0 与源码地址、依赖 LICENSE/NOTICE 归档；未修改上游源码 |
 | 21 | 商标合规 | ✅ 完成 | 首页与声明注明无隶属关系；未使用上游商标作为品牌 |
 | 22 | Pages 子路径/MIME 兼容 | ✅ 完成 | 相对链接、`base=./`、`.nojekyll`；线上验证 `.mjs`/`.wasm` MIME 与动态 import |
+| 23 | 中英对照与操作示例 | ✅ 完成 | 中/英/对照三种模式、跨页记忆；指南含步骤、预期结果、截图、UI 对照；6 个示例文件；浏览器冒烟覆盖 |
+| 24 | 示例数据可复现 | ✅ 完成 | `samples/*.csv` 为文本源，构建时生成 XLSX；全部为虚构数据 |
 
 ## 5. 发布前必须补齐
 

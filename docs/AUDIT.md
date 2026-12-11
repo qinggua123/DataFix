@@ -2,7 +2,7 @@
 
 - 审查日期：2026-12-11（UTC）
 - 审查对象：`SOURCES.lock` 固定的三个上游提交，以及本项目构建脚本、Nginx 配置、容器运行时。
-- 审查方式：静态阅读 + 关键字扫描 + `npm ci --ignore-scripts` + 构建产物检查 + `npm audit` + 基础浏览器 E2E（Playwright/Chromium：页面加载、MyData CSV 导入、SheetCompare 双文件差异、anonymizer Pyodide 就绪与 Service Worker）。**未执行**真实恶意文件样本、渗透测试或压测。
+- 审查方式：静态阅读 + 关键字扫描 + `npm ci --ignore-scripts` + 构建产物检查 + `npm audit` + 基础浏览器 E2E（Playwright/Chromium：中英切换、指南与示例下载、MyData 示例 XLSX、SheetCompare 示例差异、anonymizer 就绪与一次真实脱敏）。**未执行**真实恶意文件样本、渗透测试或压测。
 
 ## 1. 固定版本
 
@@ -83,6 +83,8 @@ xlsx 覆盖说明：
 | `scripts/build-site.sh` | 构建时 `npm install --no-save` 覆盖 xlsx 到 0.20.3 | 不改上游源码与清单；仅运行时依赖替换 |
 | `scripts/build-site.sh` | SheetCompare 构建加 `--base=/sheetcompare/` | 构建参数，不改源码 |
 | 部署目录 | 将 anonymizer 从根路径迁到 `/anonymizer/` | 相对路径天然兼容；未改 HTML/JS |
+| `landing/` | 新增中英对照门户、指南、语言切换与示例文件 | 不修改上游 UI；语言选择只写入 localStorage，无网络请求 |
+| `scripts/build-samples.js` | 构建时由 CSV 生成 XLSX 示例 | 使用构建用 xlsx；示例全部为虚构数据 |
 | Nginx | 为 Worker/Service Worker 下发 CSP | 落实上游 `_headers` 的要求 |
 
 ## 6. 残余风险（发布前必须处理）

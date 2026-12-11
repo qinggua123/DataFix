@@ -27,7 +27,7 @@ NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
   || die "vendor/ 不完整，请先执行 scripts/fetch-sources.sh"
 
 rm -rf "$SITE" "$BUILD"
-mkdir -p "$SITE"/{mydata,anonymizer,sheetcompare,assets,licenses/deps} "$BUILD"
+mkdir -p "$SITE"/{mydata,anonymizer,sheetcompare,guide,samples,assets/shots,licenses/deps} "$BUILD"
 
 # ---------- MyData ----------
 log "安装 MyData 依赖（npm ci，禁用安装脚本）"
@@ -61,7 +61,13 @@ cp "$VENDOR/mydata/dist/index.html" "$SITE/mydata/index.html"
 cp -a "$VENDOR/anonymizer"/{index.html,css,js,py,static,vendor,sw.js} "$SITE/anonymizer/"
 cp -a "$VENDOR/SheetCompare/dist/." "$SITE/sheetcompare/"
 cp "$ROOT/landing/index.html" "$SITE/index.html"
+cp -a "$ROOT/landing/guide/." "$SITE/guide/"
 cp "$ROOT/landing/style.css" "$SITE/assets/landing.css"
+cp "$ROOT/landing/lang.js" "$SITE/assets/lang.js"
+cp "$ROOT/docs/evidence/mydata.png" "$SITE/assets/shots/mydata.png"
+cp "$ROOT/docs/evidence/sheetcompare.png" "$SITE/assets/shots/sheetcompare.png"
+cp "$ROOT/docs/evidence/anonymizer.png" "$SITE/assets/shots/anonymizer.png"
+( cd "$VENDOR/mydata" && NODE_PATH="$VENDOR/mydata/node_modules" node "$ROOT/scripts/build-samples.js" "$ROOT/samples" "$SITE/samples" )
 printf 'User-agent: *\nAllow: /\n' > "$SITE/robots.txt"
 touch "$SITE/.nojekyll"
 

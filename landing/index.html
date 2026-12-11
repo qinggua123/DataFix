@@ -1,67 +1,183 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="both">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="DataFix：浏览器本地处理 Excel/CSV 的浏览、假名化与差异比较工具。文件不上传。">
-<title>DataFix｜本地表格处理工具</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="DataFix: local-first Excel/CSV tools for viewing, pseudonymization and diffing. 浏览器本地处理的表格工具，中英双语示例。">
+<title>DataFix｜本地表格处理工具 / Local-first spreadsheet tools</title>
 <link rel="stylesheet" href="assets/landing.css">
+<script defer src="assets/lang.js"></script>
 </head>
 <body>
 <main class="wrap">
   <header class="hero">
-    <p class="eyebrow">PUBLIC DEMO · 文件仅在本机处理</p>
+    <p class="eyebrow">PUBLIC DEMO · 文件仅在本机处理 / Files stay in your browser</p>
     <h1>DataFix</h1>
-    <p class="lead">三个在浏览器本地处理 Excel / CSV 的工具。文件不上传，服务端只托管静态页面。</p>
-    <p class="meta">无数据库 · 无账号 · 无大模型 · 无第三方遥测</p>
+    <div class="i18n">
+      <p class="lead lang-zh">三个在浏览器本地处理 Excel / CSV 的工具。文件不上传，服务端只托管静态页面。</p>
+      <p class="lead lang-en">Three tools that process Excel / CSV locally in your browser. Files are never uploaded; the server only hosts static pages.</p>
+    </div>
+    <p class="meta">无数据库 / No database · 无账号 / No account · 无大模型 / No LLM · 无第三方遥测 / No third-party telemetry</p>
+
+    <nav class="lang-switch" aria-label="Language / 语言">
+      <button type="button" data-set-lang="zh">中文</button>
+      <button type="button" data-set-lang="en">English</button>
+      <button type="button" data-set-lang="both">中英对照</button>
+    </nav>
   </header>
 
-  <section class="grid" aria-label="工具入口">
+  <section class="grid" aria-label="工具入口 / Tools">
     <article class="card">
-      <p class="tag">产品一 · 数据准备</p>
+      <p class="tag">产品一 · 数据准备 / Product 1 · Data prep</p>
       <h2>MyData</h2>
-      <p>浏览、筛选、编辑并导出 Excel / CSV。支持工作表切换、列筛选、排序与多种格式导出。</p>
-      <p class="note">单文件构建；XLSX 读写由浏览器内完成。</p>
-      <a class="button" href="mydata/">打开 MyData</a>
+      <div class="i18n">
+        <p class="lang-zh">浏览、筛选、编辑并导出 Excel / CSV。支持工作表切换、列筛选、排序与多种格式导出。</p>
+        <p class="lang-en">Browse, filter, edit and export Excel / CSV. Switch sheets, filter columns, sort and export in several formats.</p>
+      </div>
+      <p class="note lang-zh">单文件构建；XLSX 读写由浏览器内完成。</p>
+      <p class="note lang-en">Single-file build; XLSX reading and writing happen in the browser.</p>
+      <a class="button" href="mydata/">打开 MyData / Open</a>
     </article>
 
     <article class="card">
-      <p class="tag">产品一 · 脱敏</p>
+      <p class="tag">产品一 · 脱敏 / Product 1 · Masking</p>
       <h2>Anonymizer</h2>
-      <p>按列把姓名、客户等敏感值替换为确定性令牌，产出脱敏文件与本地映射密钥。</p>
-      <p class="note">基于 Pyodide 在 Worker 内运行 Python；首次加载需下载运行时的本地副本。</p>
-      <a class="button" href="anonymizer/">打开 Anonymizer</a>
+      <div class="i18n">
+        <p class="lang-zh">按列把姓名、邮箱、客户等敏感值替换为确定性令牌，产出脱敏文件与本地映射密钥。</p>
+        <p class="lang-en">Replace names, emails and other sensitive values with deterministic tokens, producing a masked file and a local mapping key.</p>
+      </div>
+      <p class="note lang-zh">基于 Pyodide 在 Worker 内运行 Python；界面为英文，指南提供常用按钮对照。</p>
+      <p class="note lang-en">Runs Python in a Worker via Pyodide. The interface is English; the guide translates the common controls.</p>
+      <a class="button" href="anonymizer/">打开 Anonymizer / Open</a>
     </article>
 
     <article class="card">
-      <p class="tag">产品二 · 对账原型</p>
+      <p class="tag">产品二 · 对账原型 / Product 2 · Reconciliation prototype</p>
       <h2>SheetCompare</h2>
-      <p>选择单主键，对比两版 CSV / TSV 的新增、删除与单元格修改，可导出差异报告。</p>
-      <p class="note">当前仅支持文本表格与单主键；采购分批收货、组合键规则尚未实现。</p>
-      <a class="button" href="sheetcompare/">打开 SheetCompare</a>
+      <div class="i18n">
+        <p class="lang-zh">选择单主键，对比两版 CSV / TSV 的新增、删除与单元格修改，可导出差异报告。</p>
+        <p class="lang-en">Pick a primary key and compare two CSV / TSV versions: added, removed and changed cells, with an exportable diff report.</p>
+      </div>
+      <p class="note lang-zh">当前仅支持文本表格与单主键；采购分批收货、组合键规则尚未实现。</p>
+      <p class="note lang-en">Text tables and a single primary key only; purchase-order rules for split receipts and composite keys are not implemented yet.</p>
+      <a class="button" href="sheetcompare/">打开 SheetCompare / Open</a>
     </article>
   </section>
 
+  <section aria-labelledby="examples-title">
+    <h2 class="section-title" id="examples-title">操作示例 / Worked examples</h2>
+    <div class="i18n">
+      <p class="section-sub lang-zh">用下面的示例文件，三步就能看到每个工具的作用。完整步骤、截图和界面中英对照见 <a href="guide/">使用指南</a>。</p>
+      <p class="section-sub lang-en">Use the sample files below to see each tool in action in three steps. Full steps, screenshots and a UI glossary are in the <a href="guide/">guide</a>.</p>
+    </div>
+
+    <div class="examples">
+      <article class="example">
+        <h3>MyData：查看与导出 / View &amp; export</h3>
+        <div class="i18n">
+          <p class="purpose lang-zh">导入示例订单，筛选 East 区域，按数量排序，再导出 CSV。</p>
+          <p class="purpose lang-en">Import the sample orders, filter to the East region, sort by quantity, then export CSV.</p>
+        </div>
+        <ol class="steps lang-zh">
+          <li>下载 <strong>sales.xlsx</strong>。</li>
+          <li>在 MyData 点击 <strong>Import files</strong>，选择文件。</li>
+          <li>在搜索框输入 <strong>East</strong>，或点 <strong>Filters</strong> 按 region 过滤；点列头排序。</li>
+          <li>点 <strong>Export</strong> 选择 CSV / XLSX / HTML。</li>
+        </ol>
+        <ol class="steps lang-en">
+          <li>Download <strong>sales.xlsx</strong>.</li>
+          <li>In MyData click <strong>Import files</strong> and choose it.</li>
+          <li>Type <strong>East</strong> in the search box, or use <strong>Filters</strong>; click a column header to sort.</li>
+          <li>Click <strong>Export</strong> and pick CSV / XLSX / HTML.</li>
+        </ol>
+        <div class="downloads">
+          <a class="file-link" href="samples/sales.xlsx" download>sales.xlsx</a>
+          <a class="file-link" href="samples/sales.csv" download>sales.csv</a>
+        </div>
+        <a class="guide-link" href="guide/#mydata">查看完整示例 / Full example →</a>
+      </article>
+
+      <article class="example">
+        <h3>Anonymizer：本地假名化 / Local pseudonymization</h3>
+        <div class="i18n">
+          <p class="purpose lang-zh">隐藏示例员工表的 name、email、department，得到可用于分析的 masked.zip 和仅供自己保留的密钥。</p>
+          <p class="purpose lang-en">Hide name, email and department in the sample employee table; get a shareable masked.zip and a key you keep.</p>
+        </div>
+        <ol class="steps lang-zh">
+          <li>下载 <strong>employees.csv</strong>。</li>
+          <li>在 Anonymizer 选择文件，等待引擎显示 <strong>Ready</strong>。</li>
+          <li>在预览里勾选 <strong>name</strong>、<strong>email</strong>、<strong>department</strong>。</li>
+          <li>点 <strong>Mask the file</strong>，下载 <strong>masked.zip</strong>；<strong>secretmap</strong> 单独保存，绝不外发。</li>
+        </ol>
+        <ol class="steps lang-en">
+          <li>Download <strong>employees.csv</strong>.</li>
+          <li>Choose it in Anonymizer and wait for the engine to show <strong>Ready</strong>.</li>
+          <li>Tick <strong>name</strong>, <strong>email</strong> and <strong>department</strong> in the preview.</li>
+          <li>Press <strong>Mask the file</strong>, download <strong>masked.zip</strong>, and keep the <strong>secretmap</strong> separately — never send it.</li>
+        </ol>
+        <div class="downloads">
+          <a class="file-link" href="samples/employees.csv" download>employees.csv</a>
+          <a class="file-link" href="samples/employees.xlsx" download>employees.xlsx</a>
+        </div>
+        <a class="guide-link" href="guide/#anonymizer">查看完整示例 / Full example →</a>
+      </article>
+
+      <article class="example">
+        <h3>SheetCompare：版本差异 / Version diff</h3>
+        <div class="i18n">
+          <p class="purpose lang-zh">对比两版采购订单：预期看到 1 行新增、1 行删除、1 行修改、2 行未变。</p>
+          <p class="purpose lang-en">Compare two purchase-order versions: expect 1 added, 1 removed, 1 changed and 2 unchanged rows.</p>
+        </div>
+        <ol class="steps lang-zh">
+          <li>下载 <strong>orders-before.csv</strong> 与 <strong>orders-after.csv</strong>。</li>
+          <li>分别放入 FILE A 与 FILE B；主键选择 <strong>order_id</strong>。</li>
+          <li>查看 Added / Removed / Changed 标签与单元格前后的值。</li>
+          <li>用 <strong>Markdown</strong> 或 <strong>CSV</strong> 导出差异报告。</li>
+        </ol>
+        <ol class="steps lang-en">
+          <li>Download <strong>orders-before.csv</strong> and <strong>orders-after.csv</strong>.</li>
+          <li>Drop them into FILE A and FILE B; choose <strong>order_id</strong> as the primary key.</li>
+          <li>Inspect the Added / Removed / Changed tabs and the old → new cell values.</li>
+          <li>Export the report as <strong>Markdown</strong> or <strong>CSV</strong>.</li>
+        </ol>
+        <div class="downloads">
+          <a class="file-link" href="samples/orders-before.csv" download>orders-before.csv</a>
+          <a class="file-link" href="samples/orders-after.csv" download>orders-after.csv</a>
+        </div>
+        <a class="guide-link" href="guide/#sheetcompare">查看完整示例 / Full example →</a>
+      </article>
+    </div>
+  </section>
+
   <section class="notice">
-    <h2>使用前须知</h2>
-    <ul>
+    <h2>使用前须知 / Before you start</h2>
+    <ul class="lang-zh">
       <li><strong>假名化不等于匿名化。</strong>金额、日期、不同值数量仍保留；持有同一批原始记录的人可能据此还原。不要把脱敏结果当作可公开数据。</li>
       <li><strong>映射密钥必须单独保存。</strong>丢失密钥后，下一次运行会生成不同令牌；密钥不要与脱敏文件一起发送。</li>
       <li><strong>本机处理，但宿主仍会看到请求元数据。</strong>页面不读取、不上传文件内容；请按所在组织的敏感数据政策选择使用环境。</li>
-      <li><strong>这是公开演示环境。</strong>仅托管静态页面、不接收文件；工具仍为 POC，请勿用真实敏感数据做公开测试。功能与限制见仓库 README。</li>
+      <li><strong>这是公开演示环境。</strong>仅托管静态页面、不接收文件；工具仍为 POC，请勿用真实敏感数据做公开测试。</li>
+    </ul>
+    <ul class="lang-en">
+      <li><strong>Pseudonymization is not anonymization.</strong> Amounts, dates and cardinality remain; someone holding the same source records may be able to re-identify them. Do not treat masked output as publishable data.</li>
+      <li><strong>Keep the mapping key separate.</strong> If you lose it, the next run produces different tokens. Never send the key with the masked file.</li>
+      <li><strong>Processing is local, but hosting still sees request metadata.</strong> The page never reads or uploads file contents; follow your organisation's sensitive-data policy when choosing an environment.</li>
+      <li><strong>This is a public demo.</strong> It only hosts static pages and receives no files. The tools remain a POC; do not test with real sensitive data.</li>
     </ul>
   </section>
 
   <footer>
     <p>
-      <a href="licenses/">第三方许可证</a>
+      <a href="guide/">使用指南 / Guide</a>
       <span class="sep">·</span>
-      <a href="BUILD-INFO.txt">构建信息</a>
+      <a href="licenses/">第三方许可证 / Licenses</a>
       <span class="sep">·</span>
-      <a href="https://github.com/qinggua123/DataFix">GitHub 仓库</a>
+      <a href="BUILD-INFO.txt">构建信息 / Build info</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/qinggua123/DataFix">GitHub</a>
     </p>
-    <p class="muted">上游项目：MyData（MIT）、anonymizer（Apache-2.0）、SheetCompare（MIT）。本项目与原项目无隶属关系，不使用其商标。</p>
+    <p class="muted lang-zh">上游项目：MyData（MIT）、anonymizer（Apache-2.0）、SheetCompare（MIT）。本项目与原项目无隶属关系，不使用其商标。</p>
+    <p class="muted lang-en">Upstream projects: MyData (MIT), anonymizer (Apache-2.0), SheetCompare (MIT). This project is not affiliated with them and does not use their trademarks.</p>
   </footer>
 </main>
 </body>

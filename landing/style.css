@@ -137,3 +137,188 @@ footer a { color: var(--accent); }
   .card { padding: 18px; }
   .notice { padding: 18px; }
 }
+
+/* ---------- 中英对照 ---------- */
+.lang-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  margin: 0 0 22px;
+}
+
+.lang-switch button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.lang-switch button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html[data-lang="zh"] .lang-en,
+html[data-lang="en"] .lang-zh {
+  display: none !important;
+}
+
+html[data-lang="both"] .lang-en { color: var(--muted); }
+html[data-lang="both"] .lang-en.keep-ink { color: var(--ink); }
+
+.i18n > * { margin-top: 0; }
+.i18n > * + * { margin-top: 4px; }
+.i18n { margin: 0 0 12px; }
+
+/* ---------- 示例 ---------- */
+.section-title { margin: 40px 0 6px; font-size: 26px; line-height: 1.25; }
+.section-sub { margin: 0 0 18px; color: var(--muted); }
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.example {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.example h3 { margin: 0 0 4px; font-size: 19px; }
+.example .purpose { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+
+.steps {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.steps li { margin: 6px 0; }
+.steps strong { color: var(--ink); }
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.file-link {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--accent);
+  background: var(--bg);
+}
+
+.file-link:hover { border-color: var(--accent); }
+
+.guide-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- 指南 ---------- */
+.guide-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.guide-head .lang-switch { margin-bottom: 0; }
+
+.toc {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 24px 0;
+}
+.toc h2 { margin: 0 0 8px; font-size: 18px; }
+.toc ul { margin: 0; padding-left: 20px; }
+.toc li { margin: 4px 0; }
+.toc a { color: var(--accent); }
+
+.guide section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px;
+  margin: 22px 0;
+}
+.guide section > h2 { margin: 0 0 4px; font-size: 24px; }
+.guide h3 { margin: 22px 0 6px; font-size: 17px; }
+.guide p { margin: 0 0 10px; }
+
+.callout {
+  border-left: 4px solid var(--accent);
+  background: var(--tag);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+.callout p:last-child { margin-bottom: 0; }
+.callout.warn { border-left-color: #c47b00; }
+
+.shot { margin: 18px 0 6px; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+.glossary { margin: 14px 0 0; overflow-x: auto; }
+.glossary table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.glossary th, .glossary td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.glossary th { background: var(--tag); color: var(--ink); white-space: nowrap; }
+.glossary code, .guide code { font-size: 13px; }
+
+.try {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.try:hover { filter: brightness(1.08); }
+
+.back { margin: 0 0 18px; font-size: 14px; }
+.back a { color: var(--accent); }
+
+@media (max-width: 560px) {
+  .guide section { padding: 18px; }
+  .lang-switch { width: 100%; justify-content: space-between; }
+  .lang-switch button { flex: 1; }
+}

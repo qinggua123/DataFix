@@ -1,0 +1,9 @@
+order_id,order_date,customer,product,region,quantity,unit_price,status
+SO-1001,2026-11-02,Acme Retail,Widget A,East,12,19.90,paid
+SO-1002,2026-11-03,Beta Supply,Widget B,West,5,99.00,pending
+SO-1003,2026-11-05,Gamma Works,Service Pack,North,2,45.75,paid
+SO-1004,2026-11-07,Delta Labs,Widget A,East,8,19.90,refunded
+SO-1005,2026-11-09,Epsilon Co,Widget C,West,4,22.00,paid
+SO-1006,2026-11-10,Zeta Trading,Service Pack,North,3,45.75,pending
+SO-1007,2026-11-12,Eta Industries,Widget B,East,10,99.00,paid
+SO-1008,2026-11-15,Theta Studio,Widget C,West,1,22.00,paid
