@@ -1,0 +1,61 @@
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch pinned sources
+        run: bash scripts/fetch-sources.sh
+
+      - name: Build static site
+        env:
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: bash scripts/build-site.sh
+
+      - name: Static verification
+        run: bash scripts/verify.sh
+
+      - name: Fail on root-absolute local links
+        run: |
+          set -euo pipefail
+          if grep -rEn '(src|href)="/(assets|mydata|anonymizer|sheetcompare|licenses|BUILD-INFO|robots)' site --include='*.html'; then
+            echo "root-absolute local link found in site/ (GitHub Pages sub-path would break)" >&2
+            exit 1
+          fi
+          echo "no root-absolute local links"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="DataFix：浏览器本地处理 Excel/CSV 的浏览、假名化与差异比较工具。文件不上传。">
+<title>DataFix｜本地表格处理工具</title>
+<link rel="stylesheet" href="assets/landing.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">PUBLIC DEMO · 文件仅在本机处理</p>
+    <h1>DataFix</h1>
+    <p class="lead">三个在浏览器本地处理 Excel / CSV 的工具。文件不上传，服务端只托管静态页面。</p>
+    <p class="meta">无数据库 · 无账号 · 无大模型 · 无第三方遥测</p>
+  </header>
+
+  <section class="grid" aria-label="工具入口">
+    <article class="card">
+      <p class="tag">产品一 · 数据准备</p>
+      <h2>MyData</h2>
+      <p>浏览、筛选、编辑并导出 Excel / CSV。支持工作表切换、列筛选、排序与多种格式导出。</p>
+      <p class="note">单文件构建；XLSX 读写由浏览器内完成。</p>
+      <a class="button" href="mydata/">打开 MyData</a>
+    </article>
+
+    <article class="card">
+      <p class="tag">产品一 · 脱敏</p>
+      <h2>Anonymizer</h2>
+      <p>按列把姓名、客户等敏感值替换为确定性令牌，产出脱敏文件与本地映射密钥。</p>
+      <p class="note">基于 Pyodide 在 Worker 内运行 Python；首次加载需下载运行时的本地副本。</p>
+      <a class="button" href="anonymizer/">打开 Anonymizer</a>
+    </article>
+
+    <article class="card">
+      <p class="tag">产品二 · 对账原型</p>
+      <h2>SheetCompare</h2>
+      <p>选择单主键，对比两版 CSV / TSV 的新增、删除与单元格修改，可导出差异报告。</p>
+      <p class="note">当前仅支持文本表格与单主键；采购分批收货、组合键规则尚未实现。</p>
+      <a class="button" href="sheetcompare/">打开 SheetCompare</a>
+    </article>
+  </section>
+
+  <section class="notice">
+    <h2>使用前须知</h2>
+    <ul>
+      <li><strong>假名化不等于匿名化。</strong>金额、日期、不同值数量仍保留；持有同一批原始记录的人可能据此还原。不要把脱敏结果当作可公开数据。</li>
+      <li><strong>映射密钥必须单独保存。</strong>丢失密钥后，下一次运行会生成不同令牌；密钥不要与脱敏文件一起发送。</li>
+      <li><strong>本机处理，但宿主仍会看到请求元数据。</strong>页面不读取、不上传文件内容；请按所在组织的敏感数据政策选择使用环境。</li>
+      <li><strong>这是公开演示环境。</strong>仅托管静态页面、不接收文件；工具仍为 POC，请勿用真实敏感数据做公开测试。功能与限制见仓库 README。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>
+      <a href="licenses/">第三方许可证</a>
+      <span class="sep">·</span>
+      <a href="BUILD-INFO.txt">构建信息</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/qinggua123/DataFix">GitHub 仓库</a>
+    </p>
+    <p class="muted">上游项目：MyData（MIT）、anonymizer（Apache-2.0）、SheetCompare（MIT）。本项目与原项目无隶属关系，不使用其商标。</p>
+  </footer>
+</main>
+</body>
+</html>

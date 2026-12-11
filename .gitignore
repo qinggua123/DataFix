@@ -1,0 +1,6 @@
+/.env
+/site/
+/vendor/
+/.build/
+node_modules/
+*.log
