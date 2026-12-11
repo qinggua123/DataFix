@@ -45,6 +45,7 @@ required=(
   "site/sheetcompare/index.html"
   "site/licenses/index.html"
   "site/licenses/THIRD_PARTY_NOTICES.txt"
+  "site/licenses/deps/index.html"
   "site/licenses/MyData-MIT.txt"
   "site/licenses/Anonymizer-Apache-2.0.txt"
   "site/licenses/SheetCompare-MIT.txt"

@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | 源码固定 | `bash deploy.sh fetch` | 3 个仓库检出到 `SOURCES.lock` 指定提交；`HEAD` 校验通过后去 `.git` |
 | 构建 | `bash deploy.sh build` | `site/` 16 MiB、133 个文件；MyData 单文件 786,674 字节；许可证文件 83 个 |
-| 静态验收 | `bash deploy.sh verify` | **49/49 通过**（提交摘要、产物、相对路径、meta CSP、外链、遥测、许可证、compose/脚本语法） |
+| 静态验收 | `bash deploy.sh verify` | **50/50 通过**（提交摘要、产物、相对路径、meta CSP、外链、遥测、许可证、deps 索引、compose/脚本语法） |
 | 启动 | `bash deploy.sh up` | 镜像构建成功；容器 `healthy` |
 | HTTP 验收 | `bash deploy.sh smoke` | **33/33 通过**（入口、CSP、Worker/SW CSP、缓存、MIME、gzip、POST 405、版本隐藏、无 Cookie） |
 | 资源占用 | `docker stats --no-stream` | 空闲约 **3.5 MiB / 256 MiB**，3 个进程 |
@@ -32,7 +32,7 @@
 | 子路径资源 | 首页、SheetCompare、许可证页均使用相对路径；工作流额外检查无根绝对本地链接 |
 | MIME | `pyodide.mjs` → `text/javascript`；`pyodide.asm.wasm` → `application/wasm`；`worker.js` → `application/javascript` |
 | `.nojekyll` | 已包含在 Pages artifact 中 |
-| meta CSP | MyData、SheetCompare、首页、anonymizer、许可证页均存在 `http-equiv="Content-Security-Policy"` |
+| meta CSP | MyData、SheetCompare、首页、anonymizer、许可证页与 deps 索引均存在 `http-equiv="Content-Security-Policy"` |
 
 ## 3. 浏览器冒烟
 

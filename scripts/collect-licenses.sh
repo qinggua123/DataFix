@@ -126,4 +126,24 @@ done
   echo '</main></body></html>'
 } > "$LIC/index.html"
 
+# deps/ 索引：GitHub Pages 不提供目录列表，必须生成静态页。
+{
+  echo '<!doctype html>'
+  echo '<html lang="zh-CN"><head><meta charset="utf-8">'
+  echo '<meta name="viewport" content="width=device-width,initial-scale=1">'
+  echo '<meta http-equiv="Content-Security-Policy" content="default-src '\''none'\''; style-src '\''self'\''; base-uri '\''none'\''">'
+  echo '<title>DataFix｜依赖许可证</title>'
+  echo '<link rel="stylesheet" href="../../assets/landing.css">'
+  echo '</head><body><main class="wrap">'
+  echo '<p><a href="../">← 许可证索引</a></p>'
+  echo '<h1>依赖许可证文件</h1>'
+  echo '<p class="muted">按 &lt;组件&gt;@&lt;版本&gt; 归档。共 '"$(find "$DEPS" -type f ! -name index.html | wc -l | tr -d ' ')"' 个文件。</p>'
+  echo '<ul>'
+  while IFS= read -r f; do
+    rel="${f#$DEPS/}"
+    printf '<li><a href="%s">%s</a></li>\n' "$rel" "$rel"
+  done < <(find "$DEPS" -type f ! -name index.html | sort)
+  echo '</ul></main></body></html>'
+} > "$DEPS/index.html"
+
 echo "[licenses] 已生成 $LIC"
