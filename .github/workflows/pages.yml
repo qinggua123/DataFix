@@ -3,6 +3,10 @@ name: pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - 'licenses/**'
   workflow_dispatch:
 
 permissions:
